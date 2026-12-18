@@ -86,6 +86,12 @@ window.WTG.UIManager = class UIManager {
       this.audio.playUiClick();
       document.getElementById("credits-overlay")?.classList.add("active");
     });
+    ["btn-menu-fullscreen", "btn-pause-fullscreen", "btn-settings-fullscreen"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("click", () => {
+        this.audio.playUiClick();
+        this.cb.onToggleFullscreen?.();
+      });
+    });
 
     // HUD buttons
     document.getElementById("hud-btn-mute")?.addEventListener("click", () => {
@@ -197,9 +203,24 @@ window.WTG.UIManager = class UIManager {
       this.showToast("Saved journey reset.");
     });
 
-    // Prevent Space jump or Enter from re-triggering focused UI buttons during gameplay
+    // Prevent Space jump or Enter from re-triggering pointer-clicked or HUD buttons during gameplay
     document.querySelectorAll("button").forEach((btn) => {
-      btn.addEventListener("click", () => btn.blur());
+      btn.addEventListener("click", (e) => {
+        if (e.detail !== 0 || btn.closest("#hud-layer")) btn.blur();
+      });
+    });
+  }
+
+  updateFullscreenUI(isFullscreen, isSupported = true) {
+    const label = isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen";
+    document.querySelectorAll(".fullscreen-toggle-btn").forEach((btn) => {
+      btn.classList.toggle("is-fullscreen", Boolean(isFullscreen));
+      btn.classList.toggle("fs-unsupported", !isSupported && !isFullscreen);
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("aria-pressed", String(Boolean(isFullscreen)));
+      btn.title = isSupported ? `${label} (F11)` : "Fullscreen unavailable in this browser";
+      const lblEl = btn.querySelector(".fs-btn-label");
+      if (lblEl) lblEl.textContent = label;
     });
   }
 
@@ -436,8 +457,8 @@ window.WTG.UIManager = class UIManager {
     const container = document.getElementById("toast-container");
     if (!container || !message) return;
     const now = performance.now();
-    const lastAt = this.recentToasts.get(message) || 0;
-    if (now - lastAt < 2500) return;
+    const lastAt = this.recentToasts.get(message);
+    if (lastAt !== undefined && now - lastAt < 2500) return;
     this.recentToasts.set(message, now);
     while (container.children.length >= 3) {
       container.firstElementChild?.remove();

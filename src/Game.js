@@ -24,6 +24,7 @@ window.WTG.Game = class Game {
       onStartChapter: (id) => this.startChapter(id, false),
       onTogglePause: () => this.togglePause(),
       onToggleMute: () => this.toggleMute(),
+      onToggleFullscreen: () => this.toggleFullscreen(),
       onReturnToMenu: () => this.returnToMenu(),
       onUseAbility: (ab) => this.triggerAbility(ab),
       onUpdateSetting: (k, v) => this.updateSetting(k, v),
@@ -52,6 +53,18 @@ window.WTG.Game = class Game {
 
     this.vH = 720;
     this.vW = 1280;
+    this.renderScale = 1;
+    this.viewOffsetX = 0;
+    this.viewOffsetY = 0;
+    this._rafResizeId = 0;
+    this._resizeObserver = null;
+
+    this.fullscreen = new window.WTG.FullscreenManager({
+      targetSelector: "#game-root",
+      onChange: (isFs) => this._onFullscreenChange(isFs),
+      onError: (msg) => this.ui.showToast(msg),
+      onInfo: (msg) => this.ui.showToast(msg)
+    });
 
     // True Physics Player State in World Coordinates
     this.player = {
@@ -85,21 +98,97 @@ window.WTG.Game = class Game {
 
     this.lastTime = performance.now();
     this._bindResize();
+    this.ui.updateFullscreenUI(this.fullscreen.isFullscreen(), this.fullscreen.isSupported());
     this._boot();
   }
 
+  _resizeCanvas() {
+    const rootEl = document.getElementById("game-root");
+    const rect = rootEl ? rootEl.getBoundingClientRect() : null;
+    const cssW = Math.max(1, rect && rect.width > 0 ? rect.width : window.innerWidth);
+    const cssH = Math.max(1, rect && rect.height > 0 ? rect.height : window.innerHeight);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    this.canvas.width = Math.max(1, Math.round(cssW * dpr));
+    this.canvas.height = Math.max(1, Math.round(cssH * dpr));
+
+    const designW = 1280;
+    const designH = 720;
+    const aspect = cssW / Math.max(1, cssH);
+    const designAspect = designW / designH;
+
+    if (aspect >= designAspect) {
+      this.vH = designH;
+      this.renderScale = this.canvas.height / this.vH;
+      const rawVW = this.canvas.width / Math.max(0.0001, this.renderScale);
+      const maxWorldW = this.chapterState ? Math.max(designW, this.chapterState.worldWidth) : rawVW;
+      this.vW = Math.min(rawVW, maxWorldW);
+      this.viewOffsetX = (this.canvas.width - this.vW * this.renderScale) * 0.5;
+      this.viewOffsetY = 0;
+    } else {
+      this.vW = designW;
+      this.renderScale = this.canvas.width / this.vW;
+      this.vH = designH;
+      this.viewOffsetX = 0;
+      this.viewOffsetY = (this.canvas.height - this.vH * this.renderScale) * 0.5;
+    }
+
+    if (this.chapterState) {
+      const maxCam = Math.max(0, this.chapterState.worldWidth - this.vW);
+      this.camX = Math.max(0, Math.min(maxCam, this.camX));
+    }
+
+    this.ui?.applySettingsUI(this.settings, this.input.isTouchDevice);
+  }
+
   _bindResize() {
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      this.canvas.width = Math.max(1, Math.floor(w * dpr));
-      this.canvas.height = Math.max(1, Math.floor(h * dpr));
-      this.vH = 720;
-      this.vW = Math.max(820, Math.round((w / Math.max(1, h)) * this.vH));
-    };
-    window.addEventListener("resize", resize);
-    resize();
+    this._onResize = () => this._resizeCanvas();
+    window.addEventListener("resize", this._onResize);
+    window.addEventListener("orientationchange", this._onResize);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", this._onResize);
+    }
+    const rootEl = document.getElementById("game-root");
+    if (rootEl && typeof ResizeObserver !== "undefined") {
+      this._resizeObserver = new ResizeObserver(() => this._resizeCanvas());
+      this._resizeObserver.observe(rootEl);
+    }
+    this._resizeCanvas();
+  }
+
+  _onFullscreenChange(isFs) {
+    const rootEl = document.getElementById("game-root");
+    if (rootEl) rootEl.classList.toggle("is-fullscreen-active", Boolean(isFs));
+    this.ui.updateFullscreenUI(isFs, this.fullscreen.isSupported());
+    this._resizeCanvas();
+    if (this._rafResizeId) cancelAnimationFrame(this._rafResizeId);
+    this._rafResizeId = requestAnimationFrame(() => {
+      this._rafResizeId = 0;
+      this._resizeCanvas();
+    });
+  }
+
+  toggleFullscreen() {
+    this.audio.unlock();
+    return this.fullscreen.toggle();
+  }
+
+  destroy() {
+    window.removeEventListener("resize", this._onResize);
+    window.removeEventListener("orientationchange", this._onResize);
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener("resize", this._onResize);
+    }
+    if (this._resizeObserver) {
+      this._resizeObserver.disconnect();
+      this._resizeObserver = null;
+    }
+    if (this._rafResizeId) {
+      cancelAnimationFrame(this._rafResizeId);
+      this._rafResizeId = 0;
+    }
+    this.fullscreen?.destroy();
+    this.input?.destroy();
   }
 
   _syncAudioSettings() {
@@ -268,7 +357,8 @@ window.WTG.Game = class Game {
       }
     }
 
-    this.camX = Math.max(0, Math.min(def.worldWidth - this.vW, this.player.x - this.vW * 0.35));
+    this._resizeCanvas();
+    this.camX = Math.max(0, Math.min(Math.max(0, def.worldWidth - this.vW), this.player.x - this.vW * 0.35));
     this._recomputeRestoration();
     this._updateAdaptiveSceneAudio();
     this.mode = "playing";
@@ -612,6 +702,7 @@ window.WTG.Game = class Game {
       return;
     }
     if (this.input.consumePress(["Escape"])) {
+      if (this.fullscreen?.justExitedFullscreen()) return;
       for (const modalId of ["credits-overlay", "settings-overlay", "chapters-overlay", "codex-overlay"]) {
         const el = document.getElementById(modalId);
         if (el && el.classList.contains("active")) {
@@ -925,7 +1016,7 @@ window.WTG.Game = class Game {
       if (this.player.x < leftBound) desiredCam = this.player.x - this.vW * 0.36;
       else if (this.player.x > rightBound) desiredCam = this.player.x - this.vW * 0.54;
     }
-    desiredCam = Math.max(0, Math.min(this.chapterState.worldWidth - this.vW, desiredCam));
+    desiredCam = Math.max(0, Math.min(Math.max(0, this.chapterState.worldWidth - this.vW), desiredCam));
     this.camX += (desiredCam - this.camX) * (1 - Math.exp(-8 * dt));
 
     const prompt = this._nearestInteractive();
@@ -1064,10 +1155,39 @@ window.WTG.Game = class Game {
 
   _renderPlaying() {
     const ctx = this.ctx;
+    const cw = this.canvas.width;
+    const ch = this.canvas.height;
+
+    ctx.clearRect(0, 0, cw, ch);
+
+    // Paint cohesive Elaria sky-to-earth backdrop across the full backing canvas
+    // so any aspect-ratio letterboxing blends naturally with the current chapter.
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, ch);
+    if (this.chapterState.isUnderground) {
+      bgGrad.addColorStop(0, "#0b0915");
+      bgGrad.addColorStop(0.5, "#151226");
+      bgGrad.addColorStop(1, "#090811");
+    } else if (this.restorationRatio >= 0.72 || this.chapterState.isEnding) {
+      bgGrad.addColorStop(0, "#1c334d");
+      bgGrad.addColorStop(0.5, "#182b3e");
+      bgGrad.addColorStop(1, "#0b141e");
+    } else {
+      bgGrad.addColorStop(0, "#111c2c");
+      bgGrad.addColorStop(0.5, "#192a40");
+      bgGrad.addColorStop(1, "#0b121c");
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, cw, ch);
+
     ctx.save();
-    ctx.scale(this.canvas.width / this.vW, this.canvas.height / this.vH);
+    ctx.beginPath();
+    ctx.rect(this.viewOffsetX, this.viewOffsetY, this.vW * this.renderScale, this.vH * this.renderScale);
+    ctx.clip();
+    ctx.translate(this.viewOffsetX, this.viewOffsetY);
+    ctx.scale(this.renderScale, this.renderScale);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     if (this.shakeTime > 0) ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
-    ctx.clearRect(0, 0, this.vW, this.vH);
 
     // 1. Distant Sky & Horizon Scenery (strictly behind y=490, zero mirrored single-backdrops)
     const bgDef = this.manifest.backgrounds[this.chapterState.backdropKey];
@@ -1259,6 +1379,23 @@ window.WTG.Game = class Game {
 
     this.vfx.drawWeather(ctx, this.restorationRatio, this.settings.vfxQuality, this.chapterState.isUnderground);
     ctx.restore();
+
+    // Soft feathered frame edges when letterboxed on taller/narrower aspect ratios
+    if (this.viewOffsetY > 2) {
+      const featherPx = Math.min(28, Math.max(10, Math.round(this.viewOffsetY * 0.4)));
+      const topEdge = ctx.createLinearGradient(0, this.viewOffsetY, 0, this.viewOffsetY + featherPx);
+      topEdge.addColorStop(0, "rgba(11, 18, 28, 0.88)");
+      topEdge.addColorStop(1, "rgba(11, 18, 28, 0)");
+      ctx.fillStyle = topEdge;
+      ctx.fillRect(0, this.viewOffsetY, cw, featherPx);
+
+      const botY = this.viewOffsetY + this.vH * this.renderScale;
+      const botEdge = ctx.createLinearGradient(0, botY - featherPx, 0, botY);
+      botEdge.addColorStop(0, "rgba(11, 18, 28, 0)");
+      botEdge.addColorStop(1, "rgba(11, 18, 28, 0.92)");
+      ctx.fillStyle = botEdge;
+      ctx.fillRect(0, botY - featherPx, cw, featherPx);
+    }
   }
 };
 

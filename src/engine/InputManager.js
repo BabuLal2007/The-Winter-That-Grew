@@ -12,23 +12,33 @@ window.WTG.InputManager = class InputManager {
   }
 
   _setupKeyboard() {
-    window.addEventListener("keydown", (e) => {
+    this._onKeyDown = (e) => {
       const code = e.code;
       if (!this.keys.has(code)) this.justPressed.add(code);
       this.keys.add(code);
       if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(code)) {
-        if (document.activeElement === document.body || document.activeElement?.tagName === "CANVAS") {
+        const tag = document.activeElement?.tagName;
+        if (!["INPUT", "SELECT", "TEXTAREA", "BUTTON", "A"].includes(tag)) {
           e.preventDefault();
         }
       }
-    });
-    window.addEventListener("keyup", (e) => {
+    };
+    this._onKeyUp = (e) => {
       this.keys.delete(e.code);
-    });
-    window.addEventListener("blur", () => {
+    };
+    this._onBlur = () => {
       this.keys.clear();
       this.joyVec = { x: 0, y: 0 };
-    });
+    };
+    window.addEventListener("keydown", this._onKeyDown);
+    window.addEventListener("keyup", this._onKeyUp);
+    window.addEventListener("blur", this._onBlur);
+  }
+
+  destroy() {
+    window.removeEventListener("keydown", this._onKeyDown);
+    window.removeEventListener("keyup", this._onKeyUp);
+    window.removeEventListener("blur", this._onBlur);
   }
 
   _setupTouchControls() {

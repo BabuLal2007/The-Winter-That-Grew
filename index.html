@@ -41,9 +41,18 @@
           <button id="btn-chapters" class="wood-btn"><span class="btn-label">CHAPTER SELECTION</span></button>
           <button id="btn-settings" class="wood-btn"><span class="btn-label">SETTINGS</span></button>
           <button id="btn-credits" class="wood-btn"><span class="btn-label">CREDITS</span></button>
+          <button id="btn-menu-fullscreen" class="wood-btn fullscreen-toggle-btn" type="button" aria-label="Enter Fullscreen" aria-pressed="false">
+            <span class="btn-inline">
+              <svg class="fs-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path class="fs-enter-path" d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5"></path>
+                <path class="fs-exit-path" d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"></path>
+              </svg>
+              <span class="btn-label fs-btn-label">Enter Fullscreen</span>
+            </span>
+          </button>
         </nav>
         <div class="menu-controls-hint">
-          WASD / Arrows: Move &bull; Shift: Run &bull; Space: Jump &bull; E: Interact &bull; 1/2/3/4: Abilities &bull; Touch Supported
+          WASD / Arrows: Move &bull; Shift: Run &bull; Space: Jump &bull; E: Interact &bull; 1/2/3/4: Abilities &bull; F11: Fullscreen &bull; Touch Supported
         </div>
       </div>
     </div>
@@ -116,6 +125,18 @@
             <span>Dialogue &amp; Cutscene Subtitles</span>
             <input id="opt-subtitles" type="checkbox" checked />
           </label>
+          <div class="setting-row">
+            <span>Display Mode <small class="setting-hint">(F11)</small></span>
+            <button id="btn-settings-fullscreen" class="wood-btn small-btn fullscreen-toggle-btn" type="button" aria-label="Enter Fullscreen" aria-pressed="false">
+              <span class="btn-inline">
+                <svg class="fs-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path class="fs-enter-path" d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5"></path>
+                  <path class="fs-exit-path" d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"></path>
+                </svg>
+                <span class="btn-label fs-btn-label">Enter Fullscreen</span>
+              </span>
+            </button>
+          </div>
           <div class="settings-actions">
             <button id="btn-reset-save" class="wood-btn danger-btn small-btn"><span class="btn-label">RESET SAVE DATA</span></button>
             <button class="wood-btn small-btn" data-close="settings-overlay"><span class="btn-label">APPLY &amp; CLOSE</span></button>
@@ -210,9 +231,6 @@
         <span id="prompt-action-text">Interact</span>
       </div>
 
-      <!-- Toast Notifications -->
-      <div id="toast-container" class="toast-container"></div>
-
       <!-- Mobile Touch Controls (Joystick + Action Arc) -->
       <div id="mobile-controls" class="mobile-controls hidden">
         <div id="touch-joystick-zone" class="touch-joystick-zone">
@@ -273,6 +291,15 @@
           <button id="btn-pause-inv" class="wood-btn"><span class="btn-label">INVENTORY &amp; SEEDS</span></button>
           <button id="btn-pause-map" class="wood-btn"><span class="btn-label">JOURNAL &amp; MAP</span></button>
           <button id="btn-pause-settings" class="wood-btn"><span class="btn-label">SETTINGS</span></button>
+          <button id="btn-pause-fullscreen" class="wood-btn fullscreen-toggle-btn" type="button" aria-label="Enter Fullscreen" aria-pressed="false">
+            <span class="btn-inline">
+              <svg class="fs-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path class="fs-enter-path" d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5"></path>
+                <path class="fs-exit-path" d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"></path>
+              </svg>
+              <span class="btn-label fs-btn-label">Enter Fullscreen</span>
+            </span>
+          </button>
           <button id="btn-return-menu" class="wood-btn danger-btn"><span class="btn-label">RETURN TO MAIN MENU</span></button>
         </div>
       </div>
@@ -292,6 +319,9 @@
         <div id="codex-body" class="codex-body"></div>
       </div>
     </div>
+
+    <!-- Global Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
   </div>
 
   <!-- Scripts loaded sequentially for full file:// and http:// compatibility -->
@@ -300,6 +330,7 @@
   <script src="src/engine/AssetLoader.js"></script>
   <script src="src/engine/AudioSystem.js"></script>
   <script src="src/engine/InputManager.js"></script>
+  <script src="src/engine/FullscreenManager.js"></script>
   <script src="src/engine/AnimationController.js"></script>
   <script src="src/engine/VFXSystem.js"></script>
   <script src="src/systems/SaveSystem.js"></script>
