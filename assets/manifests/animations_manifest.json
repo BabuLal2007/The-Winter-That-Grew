@@ -1,0 +1,860 @@
+﻿[
+    {
+        "name":  "auren_idle",
+        "frame_count":  8,
+        "canvas_width":  314,
+        "canvas_height":  781,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_idle/frame_000.png",
+                       "assets/extracted/characters/auren/auren_idle/frame_001.png",
+                       "assets/extracted/characters/auren/auren_idle/frame_002.png",
+                       "assets/extracted/characters/auren/auren_idle/frame_003.png",
+                       "assets/extracted/characters/auren/auren_idle/frame_004.png",
+                       "assets/extracted/characters/auren/auren_idle/frame_005.png",
+                       "assets/extracted/characters/auren/auren_idle/frame_006.png",
+                       "assets/extracted/characters/auren/auren_idle/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_walk_right",
+        "frame_count":  8,
+        "canvas_width":  360,
+        "canvas_height":  766,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_walk_right/frame_000.png",
+                       "assets/extracted/characters/auren/auren_walk_right/frame_001.png",
+                       "assets/extracted/characters/auren/auren_walk_right/frame_002.png",
+                       "assets/extracted/characters/auren/auren_walk_right/frame_003.png",
+                       "assets/extracted/characters/auren/auren_walk_right/frame_004.png",
+                       "assets/extracted/characters/auren/auren_walk_right/frame_005.png",
+                       "assets/extracted/characters/auren/auren_walk_right/frame_006.png",
+                       "assets/extracted/characters/auren/auren_walk_right/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_walk_left",
+        "frame_count":  8,
+        "canvas_width":  372,
+        "canvas_height":  746,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_walk_left/frame_000.png",
+                       "assets/extracted/characters/auren/auren_walk_left/frame_001.png",
+                       "assets/extracted/characters/auren/auren_walk_left/frame_002.png",
+                       "assets/extracted/characters/auren/auren_walk_left/frame_003.png",
+                       "assets/extracted/characters/auren/auren_walk_left/frame_004.png",
+                       "assets/extracted/characters/auren/auren_walk_left/frame_005.png",
+                       "assets/extracted/characters/auren/auren_walk_left/frame_006.png",
+                       "assets/extracted/characters/auren/auren_walk_left/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_walk_up",
+        "frame_count":  8,
+        "canvas_width":  303,
+        "canvas_height":  761,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_walk_up/frame_000.png",
+                       "assets/extracted/characters/auren/auren_walk_up/frame_001.png",
+                       "assets/extracted/characters/auren/auren_walk_up/frame_002.png",
+                       "assets/extracted/characters/auren/auren_walk_up/frame_003.png",
+                       "assets/extracted/characters/auren/auren_walk_up/frame_004.png",
+                       "assets/extracted/characters/auren/auren_walk_up/frame_005.png",
+                       "assets/extracted/characters/auren/auren_walk_up/frame_006.png",
+                       "assets/extracted/characters/auren/auren_walk_up/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_walk_down",
+        "frame_count":  8,
+        "canvas_width":  327,
+        "canvas_height":  821,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_walk_down/frame_000.png",
+                       "assets/extracted/characters/auren/auren_walk_down/frame_001.png",
+                       "assets/extracted/characters/auren/auren_walk_down/frame_002.png",
+                       "assets/extracted/characters/auren/auren_walk_down/frame_003.png",
+                       "assets/extracted/characters/auren/auren_walk_down/frame_004.png",
+                       "assets/extracted/characters/auren/auren_walk_down/frame_005.png",
+                       "assets/extracted/characters/auren/auren_walk_down/frame_006.png",
+                       "assets/extracted/characters/auren/auren_walk_down/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_run_left",
+        "frame_count":  8,
+        "canvas_width":  368,
+        "canvas_height":  547,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_run_left/frame_000.png",
+                       "assets/extracted/characters/auren/auren_run_left/frame_001.png",
+                       "assets/extracted/characters/auren/auren_run_left/frame_002.png",
+                       "assets/extracted/characters/auren/auren_run_left/frame_003.png",
+                       "assets/extracted/characters/auren/auren_run_left/frame_004.png",
+                       "assets/extracted/characters/auren/auren_run_left/frame_005.png",
+                       "assets/extracted/characters/auren/auren_run_left/frame_006.png",
+                       "assets/extracted/characters/auren/auren_run_left/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_run_right",
+        "frame_count":  8,
+        "canvas_width":  357,
+        "canvas_height":  562,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_run_right/frame_000.png",
+                       "assets/extracted/characters/auren/auren_run_right/frame_001.png",
+                       "assets/extracted/characters/auren/auren_run_right/frame_002.png",
+                       "assets/extracted/characters/auren/auren_run_right/frame_003.png",
+                       "assets/extracted/characters/auren/auren_run_right/frame_004.png",
+                       "assets/extracted/characters/auren/auren_run_right/frame_005.png",
+                       "assets/extracted/characters/auren/auren_run_right/frame_006.png",
+                       "assets/extracted/characters/auren/auren_run_right/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_run_up",
+        "frame_count":  8,
+        "canvas_width":  299,
+        "canvas_height":  691,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_run_up/frame_000.png",
+                       "assets/extracted/characters/auren/auren_run_up/frame_001.png",
+                       "assets/extracted/characters/auren/auren_run_up/frame_002.png",
+                       "assets/extracted/characters/auren/auren_run_up/frame_003.png",
+                       "assets/extracted/characters/auren/auren_run_up/frame_004.png",
+                       "assets/extracted/characters/auren/auren_run_up/frame_005.png",
+                       "assets/extracted/characters/auren/auren_run_up/frame_006.png",
+                       "assets/extracted/characters/auren/auren_run_up/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_run_down",
+        "frame_count":  8,
+        "canvas_width":  325,
+        "canvas_height":  725,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_run_down/frame_000.png",
+                       "assets/extracted/characters/auren/auren_run_down/frame_001.png",
+                       "assets/extracted/characters/auren/auren_run_down/frame_002.png",
+                       "assets/extracted/characters/auren/auren_run_down/frame_003.png",
+                       "assets/extracted/characters/auren/auren_run_down/frame_004.png",
+                       "assets/extracted/characters/auren/auren_run_down/frame_005.png",
+                       "assets/extracted/characters/auren/auren_run_down/frame_006.png",
+                       "assets/extracted/characters/auren/auren_run_down/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_jump",
+        "frame_count":  8,
+        "canvas_width":  390,
+        "canvas_height":  622,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_jump/frame_000.png",
+                       "assets/extracted/characters/auren/auren_jump/frame_001.png",
+                       "assets/extracted/characters/auren/auren_jump/frame_002.png",
+                       "assets/extracted/characters/auren/auren_jump/frame_003.png",
+                       "assets/extracted/characters/auren/auren_jump/frame_004.png",
+                       "assets/extracted/characters/auren/auren_jump/frame_005.png",
+                       "assets/extracted/characters/auren/auren_jump/frame_006.png",
+                       "assets/extracted/characters/auren/auren_jump/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_bloom_pulse",
+        "frame_count":  6,
+        "canvas_width":  481,
+        "canvas_height":  648,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_bloom_pulse/frame_000.png",
+                       "assets/extracted/characters/auren/auren_bloom_pulse/frame_001.png",
+                       "assets/extracted/characters/auren/auren_bloom_pulse/frame_002.png",
+                       "assets/extracted/characters/auren/auren_bloom_pulse/frame_003.png",
+                       "assets/extracted/characters/auren/auren_bloom_pulse/frame_004.png",
+                       "assets/extracted/characters/auren/auren_bloom_pulse/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "auren_pickup",
+        "frame_count":  6,
+        "canvas_width":  406,
+        "canvas_height":  667,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_pickup/frame_000.png",
+                       "assets/extracted/characters/auren/auren_pickup/frame_001.png",
+                       "assets/extracted/characters/auren/auren_pickup/frame_002.png",
+                       "assets/extracted/characters/auren/auren_pickup/frame_003.png",
+                       "assets/extracted/characters/auren/auren_pickup/frame_004.png",
+                       "assets/extracted/characters/auren/auren_pickup/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "auren_root_connection",
+        "frame_count":  12,
+        "canvas_width":  404,
+        "canvas_height":  680,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_root_connection/frame_000.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_001.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_002.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_003.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_004.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_005.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_006.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_007.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_008.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_009.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_010.png",
+                       "assets/extracted/characters/auren/auren_root_connection/frame_011.png"
+                   ]
+    },
+    {
+        "name":  "auren_push",
+        "frame_count":  6,
+        "canvas_width":  460,
+        "canvas_height":  621,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_push/frame_000.png",
+                       "assets/extracted/characters/auren/auren_push/frame_001.png",
+                       "assets/extracted/characters/auren/auren_push/frame_002.png",
+                       "assets/extracted/characters/auren/auren_push/frame_003.png",
+                       "assets/extracted/characters/auren/auren_push/frame_004.png",
+                       "assets/extracted/characters/auren/auren_push/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "auren_pull",
+        "frame_count":  6,
+        "canvas_width":  415,
+        "canvas_height":  628,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_pull/frame_000.png",
+                       "assets/extracted/characters/auren/auren_pull/frame_001.png",
+                       "assets/extracted/characters/auren/auren_pull/frame_002.png",
+                       "assets/extracted/characters/auren/auren_pull/frame_003.png",
+                       "assets/extracted/characters/auren/auren_pull/frame_004.png",
+                       "assets/extracted/characters/auren/auren_pull/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "auren_seed_interact",
+        "frame_count":  8,
+        "canvas_width":  368,
+        "canvas_height":  683,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_seed_interact/frame_000.png",
+                       "assets/extracted/characters/auren/auren_seed_interact/frame_001.png",
+                       "assets/extracted/characters/auren/auren_seed_interact/frame_002.png",
+                       "assets/extracted/characters/auren/auren_seed_interact/frame_003.png",
+                       "assets/extracted/characters/auren/auren_seed_interact/frame_004.png",
+                       "assets/extracted/characters/auren/auren_seed_interact/frame_005.png",
+                       "assets/extracted/characters/auren/auren_seed_interact/frame_006.png",
+                       "assets/extracted/characters/auren/auren_seed_interact/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_wave_hurt",
+        "frame_count":  8,
+        "canvas_width":  438,
+        "canvas_height":  805,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_wave_hurt/frame_000.png",
+                       "assets/extracted/characters/auren/auren_wave_hurt/frame_001.png",
+                       "assets/extracted/characters/auren/auren_wave_hurt/frame_002.png",
+                       "assets/extracted/characters/auren/auren_wave_hurt/frame_003.png",
+                       "assets/extracted/characters/auren/auren_wave_hurt/frame_004.png",
+                       "assets/extracted/characters/auren/auren_wave_hurt/frame_005.png",
+                       "assets/extracted/characters/auren/auren_wave_hurt/frame_006.png",
+                       "assets/extracted/characters/auren/auren_wave_hurt/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "auren_climb",
+        "frame_count":  6,
+        "canvas_width":  397,
+        "canvas_height":  813,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_climb/frame_000.png",
+                       "assets/extracted/characters/auren/auren_climb/frame_001.png",
+                       "assets/extracted/characters/auren/auren_climb/frame_002.png",
+                       "assets/extracted/characters/auren/auren_climb/frame_003.png",
+                       "assets/extracted/characters/auren/auren_climb/frame_004.png",
+                       "assets/extracted/characters/auren/auren_climb/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "auren_read_map",
+        "frame_count":  6,
+        "canvas_width":  441,
+        "canvas_height":  876,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_read_map/frame_000.png",
+                       "assets/extracted/characters/auren/auren_read_map/frame_001.png",
+                       "assets/extracted/characters/auren/auren_read_map/frame_002.png",
+                       "assets/extracted/characters/auren/auren_read_map/frame_003.png",
+                       "assets/extracted/characters/auren/auren_read_map/frame_004.png",
+                       "assets/extracted/characters/auren/auren_read_map/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "auren_channel_seed",
+        "frame_count":  6,
+        "canvas_width":  410,
+        "canvas_height":  827,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_channel_seed/frame_000.png",
+                       "assets/extracted/characters/auren/auren_channel_seed/frame_001.png",
+                       "assets/extracted/characters/auren/auren_channel_seed/frame_002.png",
+                       "assets/extracted/characters/auren/auren_channel_seed/frame_003.png",
+                       "assets/extracted/characters/auren/auren_channel_seed/frame_004.png",
+                       "assets/extracted/characters/auren/auren_channel_seed/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "auren_crouch_sit",
+        "frame_count":  6,
+        "canvas_width":  514,
+        "canvas_height":  789,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_crouch_sit/frame_000.png",
+                       "assets/extracted/characters/auren/auren_crouch_sit/frame_001.png",
+                       "assets/extracted/characters/auren/auren_crouch_sit/frame_002.png",
+                       "assets/extracted/characters/auren/auren_crouch_sit/frame_003.png",
+                       "assets/extracted/characters/auren/auren_crouch_sit/frame_004.png",
+                       "assets/extracted/characters/auren/auren_crouch_sit/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "auren_interact_prop",
+        "frame_count":  6,
+        "canvas_width":  470,
+        "canvas_height":  545,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/auren/auren_interact_prop/frame_000.png",
+                       "assets/extracted/characters/auren/auren_interact_prop/frame_001.png",
+                       "assets/extracted/characters/auren/auren_interact_prop/frame_002.png",
+                       "assets/extracted/characters/auren/auren_interact_prop/frame_003.png",
+                       "assets/extracted/characters/auren/auren_interact_prop/frame_004.png",
+                       "assets/extracted/characters/auren/auren_interact_prop/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "pip_fly_right",
+        "frame_count":  8,
+        "canvas_width":  337,
+        "canvas_height":  324,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/pip/pip_fly_right/frame_000.png",
+                       "assets/extracted/characters/pip/pip_fly_right/frame_001.png",
+                       "assets/extracted/characters/pip/pip_fly_right/frame_002.png",
+                       "assets/extracted/characters/pip/pip_fly_right/frame_003.png",
+                       "assets/extracted/characters/pip/pip_fly_right/frame_004.png",
+                       "assets/extracted/characters/pip/pip_fly_right/frame_005.png",
+                       "assets/extracted/characters/pip/pip_fly_right/frame_006.png",
+                       "assets/extracted/characters/pip/pip_fly_right/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "pip_fly_left",
+        "frame_count":  8,
+        "canvas_width":  345,
+        "canvas_height":  331,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/pip/pip_fly_left/frame_000.png",
+                       "assets/extracted/characters/pip/pip_fly_left/frame_001.png",
+                       "assets/extracted/characters/pip/pip_fly_left/frame_002.png",
+                       "assets/extracted/characters/pip/pip_fly_left/frame_003.png",
+                       "assets/extracted/characters/pip/pip_fly_left/frame_004.png",
+                       "assets/extracted/characters/pip/pip_fly_left/frame_005.png",
+                       "assets/extracted/characters/pip/pip_fly_left/frame_006.png",
+                       "assets/extracted/characters/pip/pip_fly_left/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "pip_hover",
+        "frame_count":  8,
+        "canvas_width":  336,
+        "canvas_height":  361,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/pip/pip_hover/frame_000.png",
+                       "assets/extracted/characters/pip/pip_hover/frame_001.png",
+                       "assets/extracted/characters/pip/pip_hover/frame_002.png",
+                       "assets/extracted/characters/pip/pip_hover/frame_003.png",
+                       "assets/extracted/characters/pip/pip_hover/frame_004.png",
+                       "assets/extracted/characters/pip/pip_hover/frame_005.png",
+                       "assets/extracted/characters/pip/pip_hover/frame_006.png",
+                       "assets/extracted/characters/pip/pip_hover/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "pip_land_takeoff",
+        "frame_count":  6,
+        "canvas_width":  478,
+        "canvas_height":  453,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/pip/pip_land_takeoff/frame_000.png",
+                       "assets/extracted/characters/pip/pip_land_takeoff/frame_001.png",
+                       "assets/extracted/characters/pip/pip_land_takeoff/frame_002.png",
+                       "assets/extracted/characters/pip/pip_land_takeoff/frame_003.png",
+                       "assets/extracted/characters/pip/pip_land_takeoff/frame_004.png",
+                       "assets/extracted/characters/pip/pip_land_takeoff/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "pip_alert",
+        "frame_count":  6,
+        "canvas_width":  579,
+        "canvas_height":  519,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/pip/pip_alert/frame_000.png",
+                       "assets/extracted/characters/pip/pip_alert/frame_001.png",
+                       "assets/extracted/characters/pip/pip_alert/frame_002.png",
+                       "assets/extracted/characters/pip/pip_alert/frame_003.png",
+                       "assets/extracted/characters/pip/pip_alert/frame_004.png",
+                       "assets/extracted/characters/pip/pip_alert/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "pip_chirp",
+        "frame_count":  6,
+        "canvas_width":  461,
+        "canvas_height":  432,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/pip/pip_chirp/frame_000.png",
+                       "assets/extracted/characters/pip/pip_chirp/frame_001.png",
+                       "assets/extracted/characters/pip/pip_chirp/frame_002.png",
+                       "assets/extracted/characters/pip/pip_chirp/frame_003.png",
+                       "assets/extracted/characters/pip/pip_chirp/frame_004.png",
+                       "assets/extracted/characters/pip/pip_chirp/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "pip_activate",
+        "frame_count":  10,
+        "canvas_width":  573,
+        "canvas_height":  582,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/pip/pip_activate/frame_000.png",
+                       "assets/extracted/characters/pip/pip_activate/frame_001.png",
+                       "assets/extracted/characters/pip/pip_activate/frame_002.png",
+                       "assets/extracted/characters/pip/pip_activate/frame_003.png",
+                       "assets/extracted/characters/pip/pip_activate/frame_004.png",
+                       "assets/extracted/characters/pip/pip_activate/frame_005.png",
+                       "assets/extracted/characters/pip/pip_activate/frame_006.png",
+                       "assets/extracted/characters/pip/pip_activate/frame_007.png",
+                       "assets/extracted/characters/pip/pip_activate/frame_008.png",
+                       "assets/extracted/characters/pip/pip_activate/frame_009.png"
+                   ]
+    },
+    {
+        "name":  "pip_damaged",
+        "frame_count":  6,
+        "canvas_width":  472,
+        "canvas_height":  479,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/pip/pip_damaged/frame_000.png",
+                       "assets/extracted/characters/pip/pip_damaged/frame_001.png",
+                       "assets/extracted/characters/pip/pip_damaged/frame_002.png",
+                       "assets/extracted/characters/pip/pip_damaged/frame_003.png",
+                       "assets/extracted/characters/pip/pip_damaged/frame_004.png",
+                       "assets/extracted/characters/pip/pip_damaged/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "mira_idle_talk",
+        "frame_count":  6,
+        "canvas_width":  520,
+        "canvas_height":  1081,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/mira/idle_talk/frame_000.png",
+                       "assets/extracted/characters/mira/idle_talk/frame_001.png",
+                       "assets/extracted/characters/mira/idle_talk/frame_002.png",
+                       "assets/extracted/characters/mira/idle_talk/frame_003.png",
+                       "assets/extracted/characters/mira/idle_talk/frame_004.png",
+                       "assets/extracted/characters/mira/idle_talk/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "mira_story_actions",
+        "frame_count":  6,
+        "canvas_width":  488,
+        "canvas_height":  981,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/mira/story_actions/frame_000.png",
+                       "assets/extracted/characters/mira/story_actions/frame_001.png",
+                       "assets/extracted/characters/mira/story_actions/frame_002.png",
+                       "assets/extracted/characters/mira/story_actions/frame_003.png",
+                       "assets/extracted/characters/mira/story_actions/frame_004.png",
+                       "assets/extracted/characters/mira/story_actions/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "mira_root_dissolve",
+        "frame_count":  6,
+        "canvas_width":  508,
+        "canvas_height":  971,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/mira/root_dissolve/frame_000.png",
+                       "assets/extracted/characters/mira/root_dissolve/frame_001.png",
+                       "assets/extracted/characters/mira/root_dissolve/frame_002.png",
+                       "assets/extracted/characters/mira/root_dissolve/frame_003.png",
+                       "assets/extracted/characters/mira/root_dissolve/frame_004.png",
+                       "assets/extracted/characters/mira/root_dissolve/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "mira_memory_projection",
+        "frame_count":  6,
+        "canvas_width":  478,
+        "canvas_height":  1046,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/mira/memory_projection/frame_000.png",
+                       "assets/extracted/characters/mira/memory_projection/frame_001.png",
+                       "assets/extracted/characters/mira/memory_projection/frame_002.png",
+                       "assets/extracted/characters/mira/memory_projection/frame_003.png",
+                       "assets/extracted/characters/mira/memory_projection/frame_004.png",
+                       "assets/extracted/characters/mira/memory_projection/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "mira_sit_lantern",
+        "frame_count":  6,
+        "canvas_width":  438,
+        "canvas_height":  904,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/mira/sit_lantern/frame_000.png",
+                       "assets/extracted/characters/mira/sit_lantern/frame_001.png",
+                       "assets/extracted/characters/mira/sit_lantern/frame_002.png",
+                       "assets/extracted/characters/mira/sit_lantern/frame_003.png",
+                       "assets/extracted/characters/mira/sit_lantern/frame_004.png",
+                       "assets/extracted/characters/mira/sit_lantern/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "hollow_emerge",
+        "frame_count":  8,
+        "canvas_width":  342,
+        "canvas_height":  351,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/the_hollow/emerge/frame_000.png",
+                       "assets/extracted/characters/the_hollow/emerge/frame_001.png",
+                       "assets/extracted/characters/the_hollow/emerge/frame_002.png",
+                       "assets/extracted/characters/the_hollow/emerge/frame_003.png",
+                       "assets/extracted/characters/the_hollow/emerge/frame_004.png",
+                       "assets/extracted/characters/the_hollow/emerge/frame_005.png",
+                       "assets/extracted/characters/the_hollow/emerge/frame_006.png",
+                       "assets/extracted/characters/the_hollow/emerge/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "hollow_manifest",
+        "frame_count":  8,
+        "canvas_width":  397,
+        "canvas_height":  468,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/the_hollow/manifest/frame_000.png",
+                       "assets/extracted/characters/the_hollow/manifest/frame_001.png",
+                       "assets/extracted/characters/the_hollow/manifest/frame_002.png",
+                       "assets/extracted/characters/the_hollow/manifest/frame_003.png",
+                       "assets/extracted/characters/the_hollow/manifest/frame_004.png",
+                       "assets/extracted/characters/the_hollow/manifest/frame_005.png",
+                       "assets/extracted/characters/the_hollow/manifest/frame_006.png",
+                       "assets/extracted/characters/the_hollow/manifest/frame_007.png"
+                   ]
+    },
+    {
+        "name":  "hollow_attack",
+        "frame_count":  6,
+        "canvas_width":  527,
+        "canvas_height":  505,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/the_hollow/attack/frame_000.png",
+                       "assets/extracted/characters/the_hollow/attack/frame_001.png",
+                       "assets/extracted/characters/the_hollow/attack/frame_002.png",
+                       "assets/extracted/characters/the_hollow/attack/frame_003.png",
+                       "assets/extracted/characters/the_hollow/attack/frame_004.png",
+                       "assets/extracted/characters/the_hollow/attack/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "hollow_purify",
+        "frame_count":  6,
+        "canvas_width":  458,
+        "canvas_height":  653,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/the_hollow/purify/frame_000.png",
+                       "assets/extracted/characters/the_hollow/purify/frame_001.png",
+                       "assets/extracted/characters/the_hollow/purify/frame_002.png",
+                       "assets/extracted/characters/the_hollow/purify/frame_003.png",
+                       "assets/extracted/characters/the_hollow/purify/frame_004.png",
+                       "assets/extracted/characters/the_hollow/purify/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "elder_kaelen_idle",
+        "frame_count":  4,
+        "canvas_width":  277,
+        "canvas_height":  343,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/elder_kaelen/idle/frame_000.png",
+                       "assets/extracted/characters/elder_kaelen/idle/frame_001.png",
+                       "assets/extracted/characters/elder_kaelen/idle/frame_002.png",
+                       "assets/extracted/characters/elder_kaelen/idle/frame_003.png"
+                   ]
+    },
+    {
+        "name":  "elder_kaelen_talk",
+        "frame_count":  4,
+        "canvas_width":  281,
+        "canvas_height":  345,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/elder_kaelen/talk/frame_000.png",
+                       "assets/extracted/characters/elder_kaelen/talk/frame_001.png",
+                       "assets/extracted/characters/elder_kaelen/talk/frame_002.png",
+                       "assets/extracted/characters/elder_kaelen/talk/frame_003.png"
+                   ]
+    },
+    {
+        "name":  "maeve_idle",
+        "frame_count":  4,
+        "canvas_width":  223,
+        "canvas_height":  290,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/maeve/idle/frame_000.png",
+                       "assets/extracted/characters/maeve/idle/frame_001.png",
+                       "assets/extracted/characters/maeve/idle/frame_002.png",
+                       "assets/extracted/characters/maeve/idle/frame_003.png"
+                   ]
+    },
+    {
+        "name":  "maeve_craft",
+        "frame_count":  4,
+        "canvas_width":  279,
+        "canvas_height":  290,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/maeve/craft/frame_000.png",
+                       "assets/extracted/characters/maeve/craft/frame_001.png",
+                       "assets/extracted/characters/maeve/craft/frame_002.png",
+                       "assets/extracted/characters/maeve/craft/frame_003.png"
+                   ]
+    },
+    {
+        "name":  "bran_idle",
+        "frame_count":  4,
+        "canvas_width":  261,
+        "canvas_height":  298,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/bran/idle/frame_000.png",
+                       "assets/extracted/characters/bran/idle/frame_001.png",
+                       "assets/extracted/characters/bran/idle/frame_002.png",
+                       "assets/extracted/characters/bran/idle/frame_003.png"
+                   ]
+    },
+    {
+        "name":  "bran_herbs",
+        "frame_count":  4,
+        "canvas_width":  272,
+        "canvas_height":  301,
+        "anchor":  "bottom",
+        "frames":  [
+                       "assets/extracted/characters/bran/herbs/frame_000.png",
+                       "assets/extracted/characters/bran/herbs/frame_001.png",
+                       "assets/extracted/characters/bran/herbs/frame_002.png",
+                       "assets/extracted/characters/bran/herbs/frame_003.png"
+                   ]
+    },
+    {
+        "name":  "soren_float",
+        "frame_count":  4,
+        "canvas_width":  233,
+        "canvas_height":  295,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/soren/float/frame_000.png",
+                       "assets/extracted/characters/soren/float/frame_001.png",
+                       "assets/extracted/characters/soren/float/frame_002.png",
+                       "assets/extracted/characters/soren/float/frame_003.png"
+                   ]
+    },
+    {
+        "name":  "soren_cast",
+        "frame_count":  4,
+        "canvas_width":  365,
+        "canvas_height":  306,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/characters/soren/cast/frame_000.png",
+                       "assets/extracted/characters/soren/cast/frame_001.png",
+                       "assets/extracted/characters/soren/cast/frame_002.png",
+                       "assets/extracted/characters/soren/cast/frame_003.png"
+                   ]
+    },
+    {
+        "name":  "vfx_nature_burst",
+        "frame_count":  6,
+        "canvas_width":  489,
+        "canvas_height":  556,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/vfx/nature_burst/frame_000.png",
+                       "assets/extracted/vfx/nature_burst/frame_001.png",
+                       "assets/extracted/vfx/nature_burst/frame_002.png",
+                       "assets/extracted/vfx/nature_burst/frame_003.png",
+                       "assets/extracted/vfx/nature_burst/frame_004.png",
+                       "assets/extracted/vfx/nature_burst/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "vfx_memory_burst",
+        "frame_count":  6,
+        "canvas_width":  483,
+        "canvas_height":  504,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/vfx/memory_burst/frame_000.png",
+                       "assets/extracted/vfx/memory_burst/frame_001.png",
+                       "assets/extracted/vfx/memory_burst/frame_002.png",
+                       "assets/extracted/vfx/memory_burst/frame_003.png",
+                       "assets/extracted/vfx/memory_burst/frame_004.png",
+                       "assets/extracted/vfx/memory_burst/frame_005.png"
+                   ]
+    },
+    {
+        "name":  "seed_of_life_anim",
+        "frame_count":  10,
+        "canvas_width":  609,
+        "canvas_height":  757,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/seeds/seed_of_life/frame_000.png",
+                       "assets/extracted/seeds/seed_of_life/frame_001.png",
+                       "assets/extracted/seeds/seed_of_life/frame_002.png",
+                       "assets/extracted/seeds/seed_of_life/frame_003.png",
+                       "assets/extracted/seeds/seed_of_life/frame_004.png",
+                       "assets/extracted/seeds/seed_of_life/frame_005.png",
+                       "assets/extracted/seeds/seed_of_life/frame_006.png",
+                       "assets/extracted/seeds/seed_of_life/frame_007.png",
+                       "assets/extracted/seeds/seed_of_life/frame_008.png",
+                       "assets/extracted/seeds/seed_of_life/frame_009.png"
+                   ]
+    },
+    {
+        "name":  "seed_of_memory_anim",
+        "frame_count":  10,
+        "canvas_width":  552,
+        "canvas_height":  758,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/seeds/seed_of_memory/frame_000.png",
+                       "assets/extracted/seeds/seed_of_memory/frame_001.png",
+                       "assets/extracted/seeds/seed_of_memory/frame_002.png",
+                       "assets/extracted/seeds/seed_of_memory/frame_003.png",
+                       "assets/extracted/seeds/seed_of_memory/frame_004.png",
+                       "assets/extracted/seeds/seed_of_memory/frame_005.png",
+                       "assets/extracted/seeds/seed_of_memory/frame_006.png",
+                       "assets/extracted/seeds/seed_of_memory/frame_007.png",
+                       "assets/extracted/seeds/seed_of_memory/frame_008.png",
+                       "assets/extracted/seeds/seed_of_memory/frame_009.png"
+                   ]
+    },
+    {
+        "name":  "seed_of_roots_anim",
+        "frame_count":  10,
+        "canvas_width":  607,
+        "canvas_height":  737,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/seeds/seed_of_roots/frame_000.png",
+                       "assets/extracted/seeds/seed_of_roots/frame_001.png",
+                       "assets/extracted/seeds/seed_of_roots/frame_002.png",
+                       "assets/extracted/seeds/seed_of_roots/frame_003.png",
+                       "assets/extracted/seeds/seed_of_roots/frame_004.png",
+                       "assets/extracted/seeds/seed_of_roots/frame_005.png",
+                       "assets/extracted/seeds/seed_of_roots/frame_006.png",
+                       "assets/extracted/seeds/seed_of_roots/frame_007.png",
+                       "assets/extracted/seeds/seed_of_roots/frame_008.png",
+                       "assets/extracted/seeds/seed_of_roots/frame_009.png"
+                   ]
+    },
+    {
+        "name":  "seed_of_renewal_anim",
+        "frame_count":  10,
+        "canvas_width":  568,
+        "canvas_height":  712,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/seeds/seed_of_renewal/frame_000.png",
+                       "assets/extracted/seeds/seed_of_renewal/frame_001.png",
+                       "assets/extracted/seeds/seed_of_renewal/frame_002.png",
+                       "assets/extracted/seeds/seed_of_renewal/frame_003.png",
+                       "assets/extracted/seeds/seed_of_renewal/frame_004.png",
+                       "assets/extracted/seeds/seed_of_renewal/frame_005.png",
+                       "assets/extracted/seeds/seed_of_renewal/frame_006.png",
+                       "assets/extracted/seeds/seed_of_renewal/frame_007.png",
+                       "assets/extracted/seeds/seed_of_renewal/frame_008.png",
+                       "assets/extracted/seeds/seed_of_renewal/frame_009.png"
+                   ]
+    },
+    {
+        "name":  "crystal_memory_anim",
+        "frame_count":  10,
+        "canvas_width":  578,
+        "canvas_height":  775,
+        "anchor":  "center",
+        "frames":  [
+                       "assets/extracted/seeds/memory_crystal/frame_000.png",
+                       "assets/extracted/seeds/memory_crystal/frame_001.png",
+                       "assets/extracted/seeds/memory_crystal/frame_002.png",
+                       "assets/extracted/seeds/memory_crystal/frame_003.png",
+                       "assets/extracted/seeds/memory_crystal/frame_004.png",
+                       "assets/extracted/seeds/memory_crystal/frame_005.png",
+                       "assets/extracted/seeds/memory_crystal/frame_006.png",
+                       "assets/extracted/seeds/memory_crystal/frame_007.png",
+                       "assets/extracted/seeds/memory_crystal/frame_008.png",
+                       "assets/extracted/seeds/memory_crystal/frame_009.png"
+                   ]
+    }
+]

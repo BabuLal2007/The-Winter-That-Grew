@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>The Winter That Grew — World of Elaria</title>
+  <link rel="icon" type="image/png" href="assets/extracted/seeds/seed_of_life/frame_000.png" />
+  <link rel="stylesheet" href="styles/game.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Loading Screen Overlay -->
+    <div id="loading-overlay" class="overlay active">
+      <div class="loading-panel">
+        <div class="game-crest-title">THE WINTER THAT GREW</div>
+        <div class="loading-subtitle">Awakening the World of Elaria...</div>
+        <div class="loading-bar-outer">
+          <div id="loading-bar-fill" class="loading-bar-fill"></div>
+        </div>
+        <div id="loading-status" class="loading-status">Initializing asset manifest...</div>
+      </div>
+    </div>
+
+    <!-- Main Menu Overlay -->
+    <div id="main-menu-overlay" class="overlay">
+      <div class="menu-backdrop-dim"></div>
+      <div class="menu-container">
+        <div class="menu-title-block">
+          <div class="menu-eyebrow">A 2D Hand-Painted Fantasy Adventure</div>
+          <h1 class="menu-logo-title">THE WINTER THAT GREW</h1>
+          <div class="menu-subtitle">World of Elaria</div>
+        </div>
+        <nav class="menu-buttons">
+          <button id="btn-continue" class="wood-btn primary-btn" disabled>
+            <span class="btn-label">CONTINUE</span>
+            <span id="continue-sub" class="btn-sub">No Saved Journey</span>
+          </button>
+          <button id="btn-new-game" class="wood-btn"><span class="btn-label">NEW JOURNEY</span></button>
+          <button id="btn-chapters" class="wood-btn"><span class="btn-label">CHAPTER SELECTION</span></button>
+          <button id="btn-settings" class="wood-btn"><span class="btn-label">SETTINGS</span></button>
+          <button id="btn-credits" class="wood-btn"><span class="btn-label">CREDITS</span></button>
+        </nav>
+        <div class="menu-controls-hint">
+          WASD / Arrows: Move &bull; Shift: Run &bull; Space: Jump &bull; E: Interact &bull; 1/2/3/4: Abilities &bull; Touch Supported
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter Selection Modal -->
+    <div id="chapters-overlay" class="overlay modal-overlay">
+      <div class="modal-panel wide-panel">
+        <div class="modal-header">
+          <h2>CHAPTER SELECTION</h2>
+          <button class="icon-close-btn" data-close="chapters-overlay">&times;</button>
+        </div>
+        <div id="chapter-cards-grid" class="chapter-cards-grid"></div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-overlay" class="overlay modal-overlay">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2>SETTINGS</h2>
+          <button class="icon-close-btn" data-close="settings-overlay">&times;</button>
+        </div>
+        <div class="settings-body">
+          <label class="setting-row">
+            <span>Master Volume</span>
+            <input id="opt-master-vol" type="range" min="0" max="100" value="75" />
+            <span id="val-master-vol" class="setting-val">75%</span>
+          </label>
+          <label class="setting-row">
+            <span>Music Volume</span>
+            <input id="opt-music-vol" type="range" min="0" max="100" value="68" />
+            <span id="val-music-vol" class="setting-val">68%</span>
+          </label>
+          <label class="setting-row">
+            <span>Voice Acting Volume</span>
+            <input id="opt-voice-vol" type="range" min="0" max="100" value="90" />
+            <span id="val-voice-vol" class="setting-val">90%</span>
+          </label>
+          <label class="setting-row">
+            <span>Sound Effects</span>
+            <input id="opt-sfx-vol" type="range" min="0" max="100" value="85" />
+            <span id="val-sfx-vol" class="setting-val">85%</span>
+          </label>
+          <label class="setting-row">
+            <span>Winter Ambience</span>
+            <input id="opt-amb-vol" type="range" min="0" max="100" value="60" />
+            <span id="val-amb-vol" class="setting-val">60%</span>
+          </label>
+          <label class="setting-row checkbox-row">
+            <span>Mute All Audio</span>
+            <input id="opt-mute-audio" type="checkbox" />
+          </label>
+          <label class="setting-row">
+            <span>VFX &amp; Snow Density</span>
+            <select id="opt-vfx-quality">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Mobile Touch Controls</span>
+            <select id="opt-touch-mode">
+              <option value="auto">Auto (Touch Devices)</option>
+              <option value="on">Always Show</option>
+              <option value="off">Hidden</option>
+            </select>
+          </label>
+          <label class="setting-row checkbox-row">
+            <span>Dialogue &amp; Cutscene Subtitles</span>
+            <input id="opt-subtitles" type="checkbox" checked />
+          </label>
+          <div class="settings-actions">
+            <button id="btn-reset-save" class="wood-btn danger-btn small-btn"><span class="btn-label">RESET SAVE DATA</span></button>
+            <button class="wood-btn small-btn" data-close="settings-overlay"><span class="btn-label">APPLY &amp; CLOSE</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Credits Modal -->
+    <div id="credits-overlay" class="overlay modal-overlay">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2>CREDITS</h2>
+          <button class="icon-close-btn" data-close="credits-overlay">&times;</button>
+        </div>
+        <div class="credits-body">
+          <p class="credits-title">THE WINTER THAT GREW</p>
+          <p>World of Elaria &bull; 2D Hand-Painted Fantasy Adventure</p>
+          <hr class="parchment-rule" />
+          <p><strong>Cast:</strong> Auren (Scout of Elaria), Pip (Clockwork Companion), Mira (Guardian Elder), Elder Kaelen, Maeve, Bran, Soren, &amp; The Hollow</p>
+          <p><strong>Chapters:</strong> Prologue &bull; Frosthaven &bull; Silverstream Valley &bull; Whispering Woods &bull; The Hollow Below &bull; Heartwood Sanctuary &bull; New Spring</p>
+          <p><strong>Engine:</strong> Custom HTML5 2.5D Canvas Engine with Alpha-Valley Sprite Pipeline &amp; Web Audio Soundscape</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-Game HUD -->
+    <div id="hud-layer" class="hud-layer hidden">
+      <div class="hud-top-left">
+        <div class="hud-crest-card">
+          <img id="hud-seed-emblem" class="hud-emblem-img" alt="Seed Emblem" />
+          <div class="hud-bars">
+            <div class="hud-chapter-title" id="hud-chapter-label">CHAPTER I: FROSTHAVEN</div>
+            <div class="hud-progress-wrap">
+              <div id="hud-restoration-fill" class="hud-progress-fill"></div>
+              <span id="hud-restoration-text" class="hud-progress-text">0% Restored</span>
+            </div>
+            <div class="hud-seeds-row" id="hud-seeds-row"></div>
+          </div>
+        </div>
+        <div class="hud-objective-banner" id="hud-objective-banner">
+          <span id="hud-objective-text">Speak with Elder Kaelen</span>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="hud-crystal-pill" title="Memory Crystals Collected">
+          <img id="hud-crystal-icon" alt="Crystal" />
+          <span id="hud-crystal-count">0</span>
+        </div>
+        <button id="hud-btn-mute" class="hud-circle-btn" title="Mute / Unmute Audio (N)" aria-label="Toggle Mute">
+          <svg id="hud-mute-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path class="mute-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path class="mute-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            <line class="mute-slash" x1="22" y1="2" x2="2" y2="22" style="display:none"></line>
+          </svg>
+        </button>
+        <button id="hud-btn-map" class="hud-circle-btn img-btn" title="Map (M)"><img id="hud-img-map" alt="Map" /></button>
+        <button id="hud-btn-inventory" class="hud-circle-btn img-btn" title="Inventory (I)"><img id="hud-img-bag" alt="Bag" /></button>
+        <button id="hud-btn-journal" class="hud-circle-btn img-btn" title="Journal (J)"><img id="hud-img-log" alt="Journal" /></button>
+        <button id="hud-btn-pause" class="hud-circle-btn img-btn" title="Pause (Esc)"><img id="hud-img-pause" alt="Pause" /></button>
+      </div>
+
+      <!-- Ability Hotbar (Desktop) -->
+      <div id="hud-ability-bar" class="hud-ability-bar">
+        <button class="ability-slot" data-ability="bloom" title="Bloom Pulse (1 / Q)">
+          <img id="icon-ability-bloom" alt="Bloom" />
+          <span class="ability-key">1</span>
+          <span class="ability-name">Bloom</span>
+        </button>
+        <button class="ability-slot" data-ability="echo" title="Memory Echo (2 / F)">
+          <img id="icon-ability-echo" alt="Echo" />
+          <span class="ability-key">2</span>
+          <span class="ability-name">Echo</span>
+        </button>
+        <button class="ability-slot" data-ability="roots" title="Root Connection (3 / R)">
+          <img id="icon-ability-roots" alt="Roots" />
+          <span class="ability-key">3</span>
+          <span class="ability-name">Roots</span>
+        </button>
+        <button class="ability-slot" data-ability="pip" title="Pip Scan / Assist (4 / P)">
+          <img id="icon-ability-pip" alt="Pip" />
+          <span class="ability-key">4</span>
+          <span class="ability-name">Pip</span>
+        </button>
+      </div>
+
+      <!-- Interaction Prompt -->
+      <div id="interact-prompt" class="interact-prompt hidden">
+        <span class="prompt-key" id="prompt-key-label">E</span>
+        <span id="prompt-action-text">Interact</span>
+      </div>
+
+      <!-- Toast Notifications -->
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- Mobile Touch Controls (Joystick + Action Arc) -->
+      <div id="mobile-controls" class="mobile-controls hidden">
+        <div id="touch-joystick-zone" class="touch-joystick-zone">
+          <div id="touch-joystick-ring" class="joystick-ring">
+            <div id="joystick-knob" class="joystick-knob"></div>
+          </div>
+        </div>
+        <div class="touch-action-arc">
+          <button class="touch-arc-btn small" id="touch-btn-jump">JUMP</button>
+          <button class="touch-arc-btn small" id="touch-btn-pip"><img id="touch-img-pip" alt="Pip" /></button>
+          <button class="touch-arc-btn small" id="touch-btn-roots"><img id="touch-img-roots" alt="Roots" /></button>
+          <button class="touch-arc-btn small" id="touch-btn-echo"><img id="touch-img-echo" alt="Echo" /></button>
+          <button class="touch-arc-btn small" id="touch-btn-bloom"><img id="touch-img-bloom" alt="Bloom" /></button>
+          <button class="touch-arc-btn primary-action" id="touch-btn-interact"><img id="touch-img-interact" alt="Interact" /></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialogue Overlay -->
+    <div id="dialogue-overlay" class="dialogue-overlay hidden">
+      <div class="dialogue-box-wrap">
+        <div class="dialogue-portrait-frame">
+          <img id="dialogue-portrait-img" alt="Speaker" />
+          <img id="dialogue-portrait-border" class="dialogue-portrait-border" alt="" />
+        </div>
+        <div class="dialogue-content">
+          <div id="dialogue-speaker-name" class="dialogue-speaker">Speaker</div>
+          <div id="dialogue-text" class="dialogue-text">...</div>
+          <div class="dialogue-footer">
+            <span id="dialogue-continue-hint">Press [Space / Enter / Click] to continue</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinematic Cutscene Overlay -->
+    <div id="cinematic-overlay" class="overlay cinematic-overlay">
+      <img id="cinematic-img" class="cinematic-img" alt="Story Illustration" />
+      <div class="cinematic-vignette"></div>
+      <div class="cinematic-caption-box">
+        <div id="cinematic-chapter-tag" class="cinematic-tag">PROLOGUE</div>
+        <div id="cinematic-caption" class="cinematic-caption">...</div>
+        <div class="cinematic-controls">
+          <button id="btn-cinematic-next" class="wood-btn small-btn"><span class="btn-label">CONTINUE</span></button>
+          <button id="btn-cinematic-skip" class="wood-btn small-btn"><span class="btn-label">SKIP</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay modal-overlay">
+      <div class="modal-panel compact-panel">
+        <div class="modal-header">
+          <h2>JOURNEY PAUSED</h2>
+        </div>
+        <div class="pause-buttons">
+          <button id="btn-resume" class="wood-btn"><span class="btn-label">RESUME</span></button>
+          <button id="btn-pause-inv" class="wood-btn"><span class="btn-label">INVENTORY &amp; SEEDS</span></button>
+          <button id="btn-pause-map" class="wood-btn"><span class="btn-label">JOURNAL &amp; MAP</span></button>
+          <button id="btn-pause-settings" class="wood-btn"><span class="btn-label">SETTINGS</span></button>
+          <button id="btn-return-menu" class="wood-btn danger-btn"><span class="btn-label">RETURN TO MAIN MENU</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inventory / Journal / Map Tabbed Modal -->
+    <div id="codex-overlay" class="overlay modal-overlay">
+      <div class="modal-panel wide-panel">
+        <div class="modal-header">
+          <div class="codex-tabs">
+            <button class="codex-tab active" data-tab="inventory">INVENTORY &amp; SEEDS</button>
+            <button class="codex-tab" data-tab="journal">TRAVELER'S JOURNAL</button>
+            <button class="codex-tab" data-tab="map">WORLD OF ELARIA</button>
+          </div>
+          <button class="icon-close-btn" data-close="codex-overlay">&times;</button>
+        </div>
+        <div id="codex-body" class="codex-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts loaded sequentially for full file:// and http:// compatibility -->
+  <script src="src/data/assetManifest.js"></script>
+  <script src="src/data/storyData.js"></script>
+  <script src="src/engine/AssetLoader.js"></script>
+  <script src="src/engine/AudioSystem.js"></script>
+  <script src="src/engine/InputManager.js"></script>
+  <script src="src/engine/AnimationController.js"></script>
+  <script src="src/engine/VFXSystem.js"></script>
+  <script src="src/systems/SaveSystem.js"></script>
+  <script src="src/ui/UIManager.js"></script>
+  <script src="src/Game.js"></script>
+</body>
+</html>
